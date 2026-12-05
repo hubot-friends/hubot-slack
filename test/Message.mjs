@@ -211,6 +211,21 @@ describe('buildText()', function() {
     }, 'test', 'test-bot', null, null)
     assert.deepEqual(message instanceof TopicMessage, true)
   })
+
+  it('Should make a SlackTextMessage that keeps files if subtype is file_share', async () => {
+    const files = [{ id: 'F1', mimetype: 'image/png', url_private: 'https://files.slack.com/F1.png' }]
+    const message = await SlackTextMessage.makeSlackTextMessage({}, null, null, {
+      subtype: 'file_share',
+      text: 'what is this?',
+      ts: '1716400000.000100',
+      thread_ts: '1716399999.000100',
+      files
+    }, 'C123', 'test-bot', null, client)
+    assert.deepEqual(message instanceof SlackTextMessage, true)
+    assert.deepEqual(message.text, 'what is this?')
+    assert.deepEqual(message.thread_ts, '1716399999.000100')
+    assert.deepEqual(message.rawMessage.files, files)
+  })
 })
 
 

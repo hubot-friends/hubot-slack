@@ -270,7 +270,8 @@ class SlackTextMessage extends TextMessage {
    * @param {function} cb - callback to return the result
    */
   static async makeSlackTextMessage(user, text, rawText, rawMessage, channel_id, robot_name, robot_alias, client) {
-    if(rawMessage?.subtype) {
+    // file_share is a regular user message with an upload attached; keep the raw event so scripts can read its files.
+    if(rawMessage?.subtype && rawMessage.subtype !== 'file_share') {
       return new TopicMessage(user, rawMessage.text, rawMessage.event_ts)
     }
     const message = new SlackTextMessage(user, text, rawText, rawMessage, channel_id, robot_name, robot_alias);
